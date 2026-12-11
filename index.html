@@ -430,7 +430,7 @@ footer a:hover{color:var(--ink)}
    ============================================================ */
 const slot = (fr, en, tag, ratio) => ({fr, en, tag, ratio, src:""});
 /* Vidéo mise en avant en haut de page (showreel vertical de 30 s max) */
-const REEL = slot("Showreel JB.editing","JB.editing showreel","9:16 · 30 s","916");
+const REEL = {fr:"Présentation JB.editing", en:"JB.editing introduction", tag:"9:16 · 29 s", ratio:"916", src:"videos/presentation.mp4", poster:"videos/presentation-poster.jpg"};
 const MAIN = {
   ads: [
     slot("Pub produit · bénéfices","Product ad · benefits","9:16","916"),
