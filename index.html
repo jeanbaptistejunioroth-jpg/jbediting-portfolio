@@ -91,6 +91,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--accent)}
 .frame{position:relative;background:#2a2723}
 .r916{aspect-ratio:9/16}.r45{aspect-ratio:4/5}.r169{aspect-ratio:16/9}.r11{aspect-ratio:1/1}
 .frame video,.frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.frame video{-webkit-touch-callout:none;user-select:none}
 .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;background:#e6e0d2}
 .ph .ico{width:40px;height:40px;color:var(--accent);fill:var(--accent);margin:0 auto 10px}
 .ph small{color:var(--muted);font-size:.8rem}
@@ -609,7 +610,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function media(v){
   if(v.youtube) return `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?rel=0" title="${esc(v[lang])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   if(v.vimeo) return `<iframe src="https://player.vimeo.com/video/${esc(v.vimeo)}?dnt=1" title="${esc(v[lang])}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-  if(v.src) return `<video src="${esc(v.src)}" controls playsinline preload="metadata"${v.poster?` poster="${esc(v.poster)}"`:""}></video>`;
+  if(v.src) return `<video src="${esc(v.src)}" controls controlsList="nodownload noremoteplayback" playsinline preload="metadata" oncontextmenu="return false"${v.poster?` poster="${esc(v.poster)}"`:""}></video>`;
   return `<div class="ph"><div>${icon("play")}<small>${T[lang].soon}</small></div></div>`;
 }
 const card = v => `<div class="vid"><div class="frame r${v.ratio}">${media(v)}</div><div class="meta"><b>${esc(v[lang])}</b><span>${esc(v.tag||"")}</span></div></div>`;
@@ -649,6 +650,9 @@ function render(){
 document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.lang; render(); });
 document.querySelectorAll("[data-icon]").forEach(el => el.innerHTML = icon(el.dataset.icon));
 document.getElementById("yr").textContent = new Date().getFullYear();
+/* pas de menu « Enregistrer la vidéo » au clic droit ni d'appui long sur les vidéos */
+document.addEventListener("contextmenu", e => { if (e.target.closest("video")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.closest("video")) e.preventDefault(); });
 render();
 
 }
