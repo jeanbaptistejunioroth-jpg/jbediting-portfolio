@@ -8,7 +8,9 @@
 <meta name="description" content="JB.editing : monteur vidéo freelance pour agences et marques. Publicités, shorts, UGC et VSL, ainsi que vidéos YouTube, podcasts et motion design pour SaaS. Français et anglais.">
 <meta property="og:title" content="JB.editing — Monteur vidéo freelance">
 <meta property="og:description" content="Ads, shorts, UGC et VSL montés pour convertir. Pour agences et marques au Canada, en Europe et aux États-Unis.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="https://jbediting-portfolio.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://jbediting-portfolio.vercel.app/">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
@@ -58,6 +60,9 @@ h1 em{font-style:italic;font-weight:400;color:var(--accent)}
 .prim{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-weight:600}
 .prim span{display:inline-flex;align-items:center;gap:8px}
 .prim .ico{color:var(--accent)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:56px;align-items:center}
+.reel .vid{max-width:340px;margin-left:auto}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.reel .vid{max-width:300px;margin:0}}
 @media(max-width:480px){.cta .btn{flex:1 1 100%}}
 
 /* sections */
@@ -166,9 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{text-decoration:underline;text-underline-offset:3px}
 footer a:hover{color:var(--ink)}
 
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -190,24 +193,27 @@ footer a:hover{color:var(--ink)}
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <div class="me reveal">
+  <div class="wrap hero-grid">
+    <div>
+    <div class="me">
       <img src="assets/avatar-jb.png" alt="OTH Jean Baptiste Junior" width="56" height="56">
       <div><b>OTH Jean Baptiste Junior</b><span data-i18n="role">Monteur vidéo freelance · JB.editing</span></div>
     </div>
-    <h1 class="reveal" data-i18n-html="h1">Des montages qui <em>retiennent</em> l'attention et font vendre.</h1>
-    <p class="lead reveal" data-i18n="lead">Je monte des publicités, des shorts, des vidéos UGC et des VSL pour les agences et les marques. Rythme, sous-titres, motion design et sound design, livrés dans tous les formats dont vous avez besoin.</p>
-    <div class="cta reveal">
+    <h1 data-i18n-html="h1">Des montages qui <em>retiennent</em> l'attention et font vendre.</h1>
+    <p class="lead" data-i18n="lead">Je monte des publicités, des shorts, des vidéos UGC et des VSL pour les agences et les marques. Rythme, sous-titres, motion design et sound design, livrés dans tous les formats dont vous avez besoin.</p>
+    <div class="cta">
       <a href="#work" class="btn" data-i18n="cta_work">Voir mes réalisations</a>
       <a href="#contact" class="btn ghost" data-i18n="cta_contact">Parler de votre projet</a>
     </div>
-    <div class="prim reveal" id="prim"></div>
+    <div class="prim" id="prim"></div>
+    </div>
+    <div class="reel" id="reel"></div>
   </div>
 </header>
 
 <section id="work">
   <div class="wrap">
-    <div class="sh reveal">
+    <div class="sh">
       <div><p class="kicker" data-i18n="k_main">Services principaux</p><h2 data-i18n-html="work_title">Réalisations <em>choisies</em></h2></div>
       <p class="sub" data-i18n="work_sub">Des extraits de vidéos montées pour des agences et des marques. Choisissez un format pour voir les exemples.</p>
     </div>
@@ -218,7 +224,7 @@ footer a:hover{color:var(--ink)}
 
 <section id="more" class="alt">
   <div class="wrap">
-    <div class="sh reveal">
+    <div class="sh">
       <div><p class="kicker" data-i18n="k_sec">Je monte aussi</p><h2 data-i18n-html="more_title">Formats <em>longs</em> et motion design</h2></div>
       <p class="sub" data-i18n="more_sub">Vidéos YouTube, podcasts et animations pour les logiciels SaaS.</p>
     </div>
@@ -229,7 +235,7 @@ footer a:hover{color:var(--ink)}
 
 <section id="services">
   <div class="wrap">
-    <div class="sh reveal">
+    <div class="sh">
       <h2 data-i18n-html="svc_title">Ce que je <em>monte</em></h2>
       <p class="sub" data-i18n="svc_sub">Des formats pensés pour la performance, du premier plan à l'appel à l'action.</p>
     </div>
@@ -240,11 +246,11 @@ footer a:hover{color:var(--ink)}
 
 <section id="about" class="alt">
   <div class="wrap about">
-    <div class="reveal">
+    <div>
       <p class="kicker" data-i18n="nav_about">À propos</p>
       <h2 data-i18n-html="ab_title">Un monteur <em>fiable</em>, qui tient les délais.</h2>
     </div>
-    <div class="reveal">
+    <div>
       <p data-i18n="ab_p1">Je m'appelle Jean Baptiste, je suis monteur vidéo freelance depuis deux ans. Je travaille avec des agences et des marques qui ont besoin de vidéos prêtes à diffuser, sans allers-retours inutiles.</p>
       <p data-i18n="ab_p2">Ingénieur de formation, j'aborde chaque montage avec méthode : un brief clair, une première version soignée et des retours traités rapidement.</p>
       <div class="facts">
@@ -258,11 +264,11 @@ footer a:hover{color:var(--ink)}
 
 <section id="process">
   <div class="wrap">
-    <div class="sh reveal">
+    <div class="sh">
       <h2 data-i18n-html="pr_title">Une méthode <em>simple</em></h2>
       <p class="sub" data-i18n="pr_sub">Vous envoyez vos rushes, je m'occupe du reste. On échange par e-mail, WhatsApp ou Slack, selon votre préférence.</p>
     </div>
-    <div class="steps reveal">
+    <div class="steps">
       <div class="step"><div class="k">1</div><h3 data-i18n="p1_t">Brief</h3><p data-i18n="p1_p">Objectif, cible, références, formats. Vous partagez vos rushes par Drive, Dropbox ou WeTransfer.</p></div>
       <div class="step"><div class="k">2</div><h3 data-i18n="p2_t">Premier montage</h3><p data-i18n="p2_p">Je livre une première version avec sous-titres, musique et habillage.</p></div>
       <div class="step"><div class="k">3</div><h3 data-i18n="p3_t">Révisions</h3><p data-i18n="p3_p">Vous commentez, j'ajuste. Deux séries de retours sont incluses.</p></div>
@@ -273,18 +279,18 @@ footer a:hover{color:var(--ink)}
 
 <section id="delays" class="alt">
   <div class="wrap">
-    <div class="sh reveal">
+    <div class="sh">
       <h2 data-i18n-html="dl_title">Délais de <em>livraison</em></h2>
       <p class="sub" data-i18n="dl_sub">Délais indicatifs pour une première version, à partir de la réception de tous les fichiers.</p>
     </div>
-    <div class="table reveal" id="delayRows"></div>
+    <div class="table" id="delayRows"></div>
     <p class="note" data-i18n="dl_note">Avec le décalage horaire, vos retours envoyés le soir depuis le Canada sont souvent traités à votre réveil.</p>
   </div>
 </section>
 
 <section id="contact" style="border-top:0">
   <div class="wrap">
-    <div class="contact reveal">
+    <div class="contact">
       <h2 data-i18n-html="ct_title">Vous avez des rushes ? <em>Parlons-en.</em></h2>
       <p class="sub" data-i18n="ct_sub">Agences et marques : envoyez-moi votre brief ou une vidéo de référence, je vous réponds avec une proposition sous 24 h.</p>
       <div class="cl">
@@ -320,6 +326,8 @@ footer a:hover{color:var(--ink)}
    ratio : "916" vertical, "45", "169" horizontal, "11".
    ============================================================ */
 const slot = (fr, en, tag, ratio) => ({fr, en, tag, ratio, src:""});
+/* Vidéo mise en avant en haut de page (showreel vertical de 30 s max) */
+const REEL = slot("Showreel JB.editing","JB.editing showreel","9:16 · 30 s","916");
 const MAIN = {
   ads: [
     slot("Pub produit · bénéfices","Product ad · benefits","9:16","916"),
@@ -492,6 +500,7 @@ function render(){
   document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.dataset.i18nHtml; if (t[k]) el.innerHTML = t[k]; });
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   document.getElementById("prim").innerHTML = Object.keys(MAIN).map(k => `<span>${icon(k)}${t["c_"+k]}</span>`).join("");
+  document.getElementById("reel").innerHTML = card(REEL);
   group(MAIN, "main", "tabs", "cats");
   group(SECOND, "second", "tabs2", "cats2");
   document.getElementById("svc").innerHTML = Object.keys(MAIN).map(k => `<div class="box">${icon(k)}<h3>${t["c_"+k]}</h3><p>${t["s_"+k]}</p></div>`).join("");
@@ -505,8 +514,6 @@ document.querySelectorAll("[data-icon]").forEach(el => el.innerHTML = icon(el.da
 document.getElementById("yr").textContent = new Date().getFullYear();
 render();
 
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.1});
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
 </script>
 </body>
