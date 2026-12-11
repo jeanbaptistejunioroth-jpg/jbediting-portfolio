@@ -24,7 +24,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
-.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+.wrap{width:min(1520px,100% - 2*clamp(20px,5vw,80px));margin:0 auto}
 h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -171,6 +171,65 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{text-decoration:underline;text-underline-offset:3px}
 footer a:hover{color:var(--ink)}
 
+/* category head (title shown on large screens only) */
+.cat-t{display:none}
+.split > div{min-width:0}
+
+/* ---------- large screens ---------- */
+@media(min-width:1100px){
+  body{font-size:17px}
+  nav .wrap{height:72px}
+  .logo{font-size:1.3rem}.logo img{height:34px}
+  .links{gap:32px;font-size:.98rem}
+  .hero{min-height:calc(100svh - 72px);display:flex;align-items:center;padding:64px 0}
+  .hero .wrap{width:min(1520px,100% - 2*clamp(20px,5vw,80px))}
+  .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(56px,6vw,120px)}
+  h1{font-size:clamp(4rem,5.4vw,6rem);max-width:15ch;margin:32px 0 26px}
+  .lead{font-size:1.28rem;max-width:56ch}
+  .cta{margin-top:38px}.cta .btn{min-height:54px;padding:0 30px;font-size:1.02rem}
+  .prim{margin-top:56px;padding-top:28px;gap:14px 40px;font-size:1.05rem}
+  .reel .vid{max-width:400px;margin:0 auto}
+
+  section{padding:clamp(96px,8vw,136px) 0}
+  .sh{margin-bottom:48px}
+  h2{font-size:clamp(2.9rem,3.6vw,3.8rem)}
+  .sub{font-size:1.08rem}
+
+  /* vertical categories: text on the left, 3 videos on the right */
+  .cat.vert.on{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(40px,4vw,80px);align-items:start}
+  .cat.vert .cat-head{position:sticky;top:110px}
+  .cat.vert .cat-t{display:flex;align-items:center;gap:12px;font-size:1.9rem;margin-bottom:14px}
+  .cat.vert .cat-t .ico{width:28px;height:28px;color:var(--accent)}
+  .cat.vert .cat-desc{font-size:1.06rem}
+  .grid{gap:28px}
+  .grid.vertical{max-width:none}
+  .meta{padding:16px 18px 18px}.meta b{font-size:1rem}
+
+  .svc{gap:24px}
+  .svc .box{padding:34px 30px}
+  .svc .box h3{font-size:1.45rem}
+  .svc .box p{font-size:.98rem}
+  .svc-sec{margin-top:56px;padding-top:40px;gap:0 56px}
+
+  .about{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(56px,7vw,140px)}
+  .about h2{font-size:clamp(3rem,4vw,4.2rem)}
+  .about p{font-size:1.12rem}
+
+  .step{padding:36px 30px}.step h3{font-size:1.12rem}.step p{font-size:.98rem}
+
+  .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(56px,7vw,140px);align-items:start}
+  .split .sh{display:block;margin:0}
+  .split .sh .sub{margin-top:18px}
+  .row{padding:22px 30px;font-size:1.04rem}
+
+  .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,120px);align-items:center;padding:clamp(56px,6vw,96px)}
+  .contact h2{font-size:clamp(3rem,4vw,4.4rem)}
+  .contact .sub{font-size:1.1rem}
+  .contact .cl{margin-top:0}
+  .cl a{padding:24px 0}.cl b{font-size:1.1rem}
+  footer{padding:40px 0 56px}
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -278,21 +337,24 @@ footer a:hover{color:var(--ink)}
 </section>
 
 <section id="delays" class="alt">
-  <div class="wrap">
+  <div class="wrap split">
     <div class="sh">
       <h2 data-i18n-html="dl_title">Délais de <em>livraison</em></h2>
       <p class="sub" data-i18n="dl_sub">Délais indicatifs pour une première version, à partir de la réception de tous les fichiers.</p>
     </div>
-    <div class="table" id="delayRows"></div>
-    <p class="note" data-i18n="dl_note">Avec le décalage horaire, vos retours envoyés le soir depuis le Canada sont souvent traités à votre réveil.</p>
+    <div><div class="table" id="delayRows"></div>
+    <p class="note" data-i18n="dl_note">Avec le décalage horaire, vos retours envoyés le soir depuis le Canada sont souvent traités à votre réveil.</p></div>
   </div>
 </section>
 
 <section id="contact" style="border-top:0">
   <div class="wrap">
     <div class="contact">
+      <div class="ct-l">
       <h2 data-i18n-html="ct_title">Vous avez des rushes ? <em>Parlons-en.</em></h2>
       <p class="sub" data-i18n="ct_sub">Agences et marques : envoyez-moi votre brief ou une vidéo de référence, je vous réponds avec une proposition sous 24 h.</p>
+      </div>
+      <div class="ct-r">
       <div class="cl">
         <a href="mailto:Jeanbaptistejunioroth@gmail.com?subject=Projet%20vid%C3%A9o%20JB.editing">
           <div class="who"><span data-icon="mail"></span><div><small>E-mail</small><b>Jeanbaptistejunioroth@gmail.com</b></div></div><span class="arrow" data-icon="arrow"></span>
@@ -304,6 +366,7 @@ footer a:hover{color:var(--ink)}
       <div class="me">
         <img src="assets/avatar-jb.png" alt="" width="56" height="56" loading="lazy">
         <div><b>Jean Baptiste</b><span data-i18n="ct_me">Je lis chaque message moi-même.</span></div>
+      </div>
       </div>
     </div>
   </div>
@@ -489,7 +552,7 @@ function group(data, key, tabsId, catsId){
     `<button type="button" role="tab" aria-selected="${k===state[key]}" class="tab${k===state[key]?" on":""}" data-g="${key}" data-cat="${k}">${icon(k)}${t["c_"+k]}</button>`).join("");
   document.getElementById(catsId).innerHTML = Object.entries(data).map(([k,list]) => {
     const v = isVert(list);
-    return `<div class="cat${k===state[key]?" on":""}"><p class="cat-desc">${t["d_"+k]}</p><div class="grid ${v?"vertical":"wide"}">${list.map(card).join("")}</div>${v?`<p class="swipe">${t.swipe}</p>`:""}</div>`;
+    return `<div class="cat${v?" vert":""}${k===state[key]?" on":""}"><div class="cat-head"><h3 class="cat-t">${icon(k)}${t["c_"+k]}</h3><p class="cat-desc">${t["d_"+k]}</p></div><div><div class="grid ${v?"vertical":"wide"}">${list.map(card).join("")}</div>${v?`<p class="swipe">${t.swipe}</p>`:""}</div></div>`;
   }).join("");
 }
 
