@@ -8,7 +8,7 @@
 <meta name="description" content="JB.editing : monteur vidéo freelance pour agences et marques. Publicités, shorts, UGC et VSL, ainsi que vidéos YouTube, podcasts et motion design pour SaaS. Français et anglais.">
 <meta property="og:title" content="JB.editing — Monteur vidéo freelance">
 <meta property="og:description" content="Ads, shorts, UGC et VSL montés pour convertir. Pour agences et marques au Canada, en Europe et aux États-Unis.">
-<meta property="og:image" content="https://jbediting-portfolio.vercel.app/assets/og.jpg">
+<meta property="og:image" content="https://jbediting-portfolio.vercel.app/assets/og-v2.jpg">
 <meta property="og:url" content="https://jbediting-portfolio.vercel.app/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -106,6 +106,39 @@ h2 em{font-style:italic;font-weight:400;color:var(--accent)}
   .swipe{display:block}
 }
 .swipe{display:none;font-size:.82rem;color:var(--muted);margin-top:10px}
+
+/* hero proof line */
+.proof{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:.92rem;color:var(--muted)}
+.proof:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.stars{display:inline-flex;gap:2px;color:var(--accent)}
+.stars svg{width:16px;height:16px;fill:currentColor}
+
+/* reviews */
+.rv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.quote{background:var(--ink);color:#f5f2ea;border-radius:var(--r);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.quote .stars{color:#e8a184}
+.quote blockquote{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(1.45rem,2.4vw,2.2rem);line-height:1.3;letter-spacing:-.01em}
+.quote .src b{display:block;font-weight:600}
+.quote .src span{color:#a9a292;font-size:.88rem}
+.quote .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quote .tags span{border:1px solid #45413a;border-radius:999px;padding:5px 12px;font-size:.8rem;color:#d9d2c3}
+.score{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:18px}
+.score .big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(3.6rem,6vw,5rem);line-height:1;font-weight:600;letter-spacing:-.03em}
+.score .stars svg{width:22px;height:22px}
+.score p{color:var(--muted)}
+.score .tl{font-size:.82rem;font-weight:600;color:var(--ink);margin-top:6px}
+.score ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.score li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.86rem;background:var(--bg)}
+.jobs{margin-top:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 28px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.job b{font-weight:600}
+.job .per{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.job .rt{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.rv-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.rv-foot .note{margin:0}
+@media(max-width:860px){.rv{grid-template-columns:1fr}}
+@media(max-width:640px){.job{grid-template-columns:1fr auto;padding:14px 18px}.job b{grid-column:1/-1}.rv-foot .btn{flex:1 1 100%}}
 
 /* services: one level of cards */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -205,6 +238,8 @@ footer a:hover{color:var(--ink)}
   .grid.vertical{max-width:none}
   .meta{padding:16px 18px 18px}.meta b{font-size:1rem}
 
+  .proof{font-size:1rem;margin-top:26px}
+  .job{padding:20px 30px}
   .svc{gap:24px}
   .svc .box{padding:34px 30px}
   .svc .box h3{font-size:1.45rem}
@@ -240,6 +275,7 @@ footer a:hover{color:var(--ink)}
     <a href="#top" class="logo"><img src="assets/logo-icon.png" alt="" width="26" height="30">JB.editing</a>
     <div class="links">
       <a href="#work" class="hide-m" data-i18n="nav_work">Réalisations</a>
+      <a href="#reviews" class="hide-m" data-i18n="nav_reviews">Avis</a>
       <a href="#services" class="hide-m" data-i18n="nav_services">Services</a>
       <a href="#about" class="hide-m" data-i18n="nav_about">À propos</a>
       <div class="lang" role="group" aria-label="Langue / Language">
@@ -255,7 +291,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap hero-grid">
     <div>
     <div class="me">
-      <img src="assets/avatar-jb.png" alt="OTH Jean Baptiste Junior" width="56" height="56">
+      <img src="assets/avatar-jb-v2.png" alt="OTH Jean Baptiste Junior" width="56" height="56">
       <div><b>OTH Jean Baptiste Junior</b><span data-i18n="role">Monteur vidéo freelance · JB.editing</span></div>
     </div>
     <h1 data-i18n-html="h1">Des montages qui <em>retiennent</em> l'attention et font vendre.</h1>
@@ -264,6 +300,7 @@ footer a:hover{color:var(--ink)}
       <a href="#work" class="btn" data-i18n="cta_work">Voir mes réalisations</a>
       <a href="#contact" class="btn ghost" data-i18n="cta_contact">Parler de votre projet</a>
     </div>
+    <a href="#reviews" class="proof" id="proof"></a>
     <div class="prim" id="prim"></div>
     </div>
     <div class="reel" id="reel"></div>
@@ -281,7 +318,22 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="more" class="alt">
+<section id="reviews" class="alt">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="kicker" data-i18n="k_rev">Avis clients</p><h2 data-i18n-html="rv_title">Ce que disent mes <em>clients</em></h2></div>
+      <p class="sub" data-i18n="rv_sub">Notes et avis laissés par mes clients sur Upwork, la plateforme de freelance, à la fin de chaque mission.</p>
+    </div>
+    <div class="rv" id="rv"></div>
+    <div class="jobs" id="jobs"></div>
+    <div class="rv-foot">
+      <p class="note" data-i18n="rv_note">Avis et notes repris tels quels depuis mon profil Upwork.</p>
+      <a class="btn ghost" id="upLink" href="https://www.upwork.com/freelancers/~014ae09a5fb03d5531" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</section>
+
+<section id="more">
   <div class="wrap">
     <div class="sh">
       <div><p class="kicker" data-i18n="k_sec">Je monte aussi</p><h2 data-i18n-html="more_title">Formats <em>longs</em> et motion design</h2></div>
@@ -292,7 +344,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="services">
+<section id="services" class="alt">
   <div class="wrap">
     <div class="sh">
       <h2 data-i18n-html="svc_title">Ce que je <em>monte</em></h2>
@@ -303,7 +355,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="about" class="alt">
+<section id="about">
   <div class="wrap about">
     <div>
       <p class="kicker" data-i18n="nav_about">À propos</p>
@@ -321,7 +373,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="process">
+<section id="process" class="alt">
   <div class="wrap">
     <div class="sh">
       <h2 data-i18n-html="pr_title">Une méthode <em>simple</em></h2>
@@ -336,7 +388,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="delays" class="alt">
+<section id="delays">
   <div class="wrap split">
     <div class="sh">
       <h2 data-i18n-html="dl_title">Délais de <em>livraison</em></h2>
@@ -364,7 +416,7 @@ footer a:hover{color:var(--ink)}
         </a>
       </div>
       <div class="me">
-        <img src="assets/avatar-jb.png" alt="" width="56" height="56" loading="lazy">
+        <img src="assets/avatar-jb-v2.png" alt="" width="56" height="56" loading="lazy">
         <div><b>Jean Baptiste</b><span data-i18n="ct_me">Je lis chaque message moi-même.</span></div>
       </div>
       </div>
@@ -431,9 +483,29 @@ const SECOND = {
   ]
 };
 
+/* AVIS UPWORK — repris tels quels des captures du profil (sans montants ni taux) */
+const UPWORK_URL = "https://www.upwork.com/freelancers/~014ae09a5fb03d5531";
+const JOBS = [
+  {t:"Edit Ad Video", r:"5.0", fr:"déc. 2024 – mai 2026", en:"Dec 2024 – May 2026"},
+  {t:"Monteur Vidéo recherché – VSL & Reels (Funnel Coaching)", r:"5.0", fr:"avr. – mai 2026", en:"Apr – May 2026"},
+  {t:"Video Editing For Supplement Brand", r:"5.0", fr:"mars 2026", en:"Mar 2026"},
+  {t:"Facebook ads Video Editor", r:"5.0", fr:"nov. 2025 – févr. 2026", en:"Nov 2025 – Feb 2026"},
+  {t:"Facebook ads Video Editor", r:"5.0", fr:"mars – nov. 2025", en:"Mar – Nov 2025"},
+  {t:"Freelance French Lifestyle Video Editor for Instagram and TikTok", r:"5.0", fr:"avr. – août 2025", en:"Apr – Aug 2025"},
+  {t:"Facebook ads Video Editor", r:"4.9", fr:"mars 2024 – févr. 2025", en:"Mar 2024 – Feb 2025"}
+];
+const QUOTE = {text:"One of the Best video editor i was able to work with so far, i'll definietly work with him again…", job:"Facebook ads Video Editor", fr:"mars – nov. 2025", en:"Mar – Nov 2025", tags:["Collaborative","Committed to Quality"]};
+const ENDORSE = {fr:["Engagé pour la qualité","Souci du détail","Communication claire","Esprit collaboratif"], en:["Committed to Quality","Detail Oriented","Clear Communicator","Collaborative"]};
+
 const T = {
   fr:{
-    nav_work:"Réalisations",nav_services:"Services",nav_about:"À propos",nav_cta:"Me contacter",
+    nav_work:"Réalisations",nav_services:"Services",nav_about:"À propos",nav_cta:"Me contacter",nav_reviews:"Avis",
+    proof:"Missions notées de 4.9 à 5.0 sur Upwork",
+    k_rev:"Avis clients",rv_title:"Ce que disent mes <em>clients</em>",
+    rv_sub:"Notes et avis laissés par mes clients sur Upwork, la plateforme de freelance, à la fin de chaque mission.",
+    rv_src:"Client Upwork",rv_quote_lbl:"Avis original en anglais",
+    rv_score:"7 missions notées sur Upwork, de 4.9 à 5.0 sur 5.",rv_end:"Qualités citées par mes clients",
+    rv_note:"Avis et notes repris tels quels depuis mon profil Upwork.",rv_link:"Voir mon profil Upwork",
     role:"Monteur vidéo freelance · JB.editing",
     h1:"Des montages qui <em>retiennent</em> l'attention et font vendre.",
     lead:"Je monte des publicités, des shorts, des vidéos UGC et des VSL pour les agences et les marques. Rythme, sous-titres, motion design et sound design, livrés dans tous les formats dont vous avez besoin.",
@@ -475,7 +547,13 @@ const T = {
     ft:"Montage vidéo freelance · Clients dans le monde entier",legal:"Mentions légales et confidentialité"
   },
   en:{
-    nav_work:"Work",nav_services:"Services",nav_about:"About",nav_cta:"Get in touch",
+    nav_work:"Work",nav_services:"Services",nav_about:"About",nav_cta:"Get in touch",nav_reviews:"Reviews",
+    proof:"Jobs rated 4.9 to 5.0 on Upwork",
+    k_rev:"Client reviews",rv_title:"What my <em>clients</em> say",
+    rv_sub:"Ratings and reviews left by my clients on Upwork, the freelance platform, at the end of each job.",
+    rv_src:"Upwork client",rv_quote_lbl:"Original review",
+    rv_score:"7 jobs rated on Upwork, from 4.9 to 5.0 out of 5.",rv_end:"Qualities my clients highlighted",
+    rv_note:"Ratings and reviews shown as they appear on my Upwork profile.",rv_link:"See my Upwork profile",
     role:"Freelance video editor · JB.editing",
     h1:"Edits that <em>hold</em> attention and drive sales.",
     lead:"I edit ads, shorts, UGC videos and VSLs for agencies and brands. Pacing, captions, motion design and sound design, delivered in every format you need.",
@@ -529,9 +607,12 @@ const ICON_PATHS = {
   play:'<path d="M7 4.5v15l12-7.5z"/>',
   mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/>',
   whatsapp:'<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.2-1.5-2.7-2.7l.9-1-1-2L9 8.5z"/>',
-  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  ext:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
 };
 const icon = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[k]}</svg>`;
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const stars = (n=5) => `<span class="stars" aria-hidden="true">${STAR.repeat(n)}</span>`;
 
 let lang = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
 const state = {main:"ads", second:"youtube"};
@@ -568,6 +649,14 @@ function render(){
   group(SECOND, "second", "tabs2", "cats2");
   document.getElementById("svc").innerHTML = Object.keys(MAIN).map(k => `<div class="box">${icon(k)}<h3>${t["c_"+k]}</h3><p>${t["s_"+k]}</p></div>`).join("");
   document.getElementById("svc2").innerHTML = `<p class="kicker">${t.k_sec}</p>` + Object.keys(SECOND).map(k => `<div>${icon(k)}<span><h3>${t["c_"+k]}</h3><p>${t["s_"+k]}</p></span></div>`).join("");
+  document.getElementById("proof").innerHTML = `${stars()}<span>${t.proof}</span>`;
+  document.getElementById("rv").innerHTML =
+    `<figure class="quote"><div>${stars()}<blockquote lang="en" style="margin-top:22px">“${esc(QUOTE.text)}”</blockquote></div>
+      <figcaption class="src"><b>${t.rv_src} · ${esc(QUOTE.job)}</b><span>${esc(QUOTE[lang])} · 5.0 / 5</span>
+      <div class="tags">${QUOTE.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></figcaption></figure>` +
+    `<div class="score"><div class="big">4.9 – 5.0</div>${stars()}<p>${t.rv_score}</p><p class="tl">${t.rv_end}</p><ul>${ENDORSE[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  document.getElementById("jobs").innerHTML = JOBS.map(j => `<div class="job"><b lang="${/[éà]/.test(j.t)?"fr":"en"}">${esc(j.t)}</b><span class="per">${esc(j[lang])}</span><span class="rt">${stars()}${j.r}</span></div>`).join("");
+  const up = document.getElementById("upLink"); up.href = UPWORK_URL; up.innerHTML = `${t.rv_link}${icon("ext")}`;
   document.getElementById("delayRows").innerHTML = t.delays.map(([a,b]) => `<div class="row"><span>${a}</span><span>${b}</span></div>`).join("");
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { state[b.dataset.g] = b.dataset.cat; render(); });
 }
