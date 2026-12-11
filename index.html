@@ -113,32 +113,23 @@ h2 em{font-style:italic;font-weight:400;color:var(--accent)}
 .stars{display:inline-flex;gap:2px;color:var(--accent)}
 .stars svg{width:16px;height:16px;fill:currentColor}
 
-/* reviews */
-.rv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
-.quote{background:var(--ink);color:#f5f2ea;border-radius:var(--r);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.quote .stars{color:#e8a184}
-.quote blockquote{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(1.45rem,2.4vw,2.2rem);line-height:1.3;letter-spacing:-.01em}
-.quote .src b{display:block;font-weight:600}
-.quote .src span{color:#a9a292;font-size:.88rem}
-.quote .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.quote .tags span{border:1px solid #45413a;border-radius:999px;padding:5px 12px;font-size:.8rem;color:#d9d2c3}
-.score{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:18px}
-.score .big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(3.6rem,6vw,5rem);line-height:1;font-weight:600;letter-spacing:-.03em}
-.score .stars svg{width:22px;height:22px}
-.score p{color:var(--muted)}
-.score .tl{font-size:.82rem;font-weight:600;color:var(--ink);margin-top:6px}
-.score ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.score li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.86rem;background:var(--bg)}
-.jobs{margin-top:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
-.job{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 28px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
-.job:last-child{border-bottom:0}
-.job b{font-weight:600}
-.job .per{color:var(--muted);font-size:.9rem;white-space:nowrap}
-.job .rt{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
-.rv-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
-.rv-foot .note{margin:0}
-@media(max-width:860px){.rv{grid-template-columns:1fr}}
-@media(max-width:640px){.job{grid-template-columns:1fr auto;padding:14px 18px}.job b{grid-column:1/-1}.rv-foot .btn{flex:1 1 100%}}
+/* reviews: compact strip after contact */
+.rvs-sec{padding:16px 0 8px;border-top:0}
+#contact{padding-bottom:0}
+.rvs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 26px}
+.rvs-score{display:flex;flex-direction:column;gap:2px;padding-right:36px;border-right:1px solid var(--line)}
+.rvs-score b{font-family:"Source Serif 4",Georgia,serif;font-size:1.7rem;line-height:1.1;font-weight:600}
+.rvs-score small{color:var(--muted);font-size:.8rem}
+.rvs-q blockquote{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:1.08rem;line-height:1.4}
+.rvs-q figcaption{color:var(--muted);font-size:.8rem;margin-top:4px}
+.rvs-more{margin-top:10px;font-size:.88rem}
+.rvs-more summary{cursor:pointer;color:var(--muted);padding:6px 4px;width:max-content;list-style-position:inside}
+.rvs-more summary:hover{color:var(--ink)}
+#jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;padding:6px 4px 0}
+.job{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.job b{font-weight:500}
+.job span{color:var(--muted);white-space:nowrap}
+@media(max-width:860px){.rvs{grid-template-columns:1fr;padding:18px 20px}.rvs-score{border-right:0;padding-right:0;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}#jobs{grid-template-columns:1fr}}
 
 /* services: one level of cards */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -239,7 +230,6 @@ footer a:hover{color:var(--ink)}
   .meta{padding:16px 18px 18px}.meta b{font-size:1rem}
 
   .proof{font-size:1rem;margin-top:26px}
-  .job{padding:20px 30px}
   .svc{gap:24px}
   .svc .box{padding:34px 30px}
   .svc .box h3{font-size:1.45rem}
@@ -318,22 +308,8 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="reviews" class="alt">
-  <div class="wrap">
-    <div class="sh">
-      <div><p class="kicker" data-i18n="k_rev">Avis clients</p><h2 data-i18n-html="rv_title">Ce que disent mes <em>clients</em></h2></div>
-      <p class="sub" data-i18n="rv_sub">Notes et avis laissés par mes clients sur Upwork, la plateforme de freelance, à la fin de chaque mission.</p>
-    </div>
-    <div class="rv" id="rv"></div>
-    <div class="jobs" id="jobs"></div>
-    <div class="rv-foot">
-      <p class="note" data-i18n="rv_note">Avis et notes repris tels quels depuis mon profil Upwork.</p>
-      <a class="btn ghost" id="upLink" href="https://www.upwork.com/freelancers/~014ae09a5fb03d5531" target="_blank" rel="noopener"></a>
-    </div>
-  </div>
-</section>
 
-<section id="more">
+<section id="more" class="alt">
   <div class="wrap">
     <div class="sh">
       <div><p class="kicker" data-i18n="k_sec">Je monte aussi</p><h2 data-i18n-html="more_title">Formats <em>longs</em> et motion design</h2></div>
@@ -344,7 +320,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="services" class="alt">
+<section id="services">
   <div class="wrap">
     <div class="sh">
       <h2 data-i18n-html="svc_title">Ce que je <em>monte</em></h2>
@@ -355,7 +331,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="about">
+<section id="about" class="alt">
   <div class="wrap about">
     <div>
       <p class="kicker" data-i18n="nav_about">À propos</p>
@@ -373,7 +349,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="process" class="alt">
+<section id="process">
   <div class="wrap">
     <div class="sh">
       <h2 data-i18n-html="pr_title">Une méthode <em>simple</em></h2>
@@ -388,7 +364,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="delays">
+<section id="delays" class="alt">
   <div class="wrap split">
     <div class="sh">
       <h2 data-i18n-html="dl_title">Délais de <em>livraison</em></h2>
@@ -421,6 +397,17 @@ footer a:hover{color:var(--ink)}
       </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="reviews" class="rvs-sec">
+  <div class="wrap">
+    <div class="rvs">
+      <div class="rvs-score"><span id="rvStars"></span><b>4.9 – 5.0</b><small data-i18n="rv_score">7 missions notées sur Upwork</small></div>
+      <figure class="rvs-q" id="rvQuote"></figure>
+      <a class="btn ghost sm" id="upLink" href="https://www.upwork.com/freelancers/~014ae09a5fb03d5531" target="_blank" rel="noopener"></a>
+    </div>
+    <details class="rvs-more"><summary data-i18n="rv_more">Voir les 7 missions notées</summary><div id="jobs"></div></details>
   </div>
 </section>
 
@@ -504,7 +491,7 @@ const T = {
     k_rev:"Avis clients",rv_title:"Ce que disent mes <em>clients</em>",
     rv_sub:"Notes et avis laissés par mes clients sur Upwork, la plateforme de freelance, à la fin de chaque mission.",
     rv_src:"Client Upwork",rv_quote_lbl:"Avis original en anglais",
-    rv_score:"7 missions notées sur Upwork, de 4.9 à 5.0 sur 5.",rv_end:"Qualités citées par mes clients",
+    rv_score:"7 missions notées sur Upwork",rv_more:"Voir les 7 missions notées",
     rv_note:"Avis et notes repris tels quels depuis mon profil Upwork.",rv_link:"Voir mon profil Upwork",
     role:"Monteur vidéo freelance · JB.editing",
     h1:"Des montages qui <em>retiennent</em> l'attention et font vendre.",
@@ -552,7 +539,7 @@ const T = {
     k_rev:"Client reviews",rv_title:"What my <em>clients</em> say",
     rv_sub:"Ratings and reviews left by my clients on Upwork, the freelance platform, at the end of each job.",
     rv_src:"Upwork client",rv_quote_lbl:"Original review",
-    rv_score:"7 jobs rated on Upwork, from 4.9 to 5.0 out of 5.",rv_end:"Qualities my clients highlighted",
+    rv_score:"7 jobs rated on Upwork",rv_more:"See all 7 rated jobs",
     rv_note:"Ratings and reviews shown as they appear on my Upwork profile.",rv_link:"See my Upwork profile",
     role:"Freelance video editor · JB.editing",
     h1:"Edits that <em>hold</em> attention and drive sales.",
@@ -650,12 +637,9 @@ function render(){
   document.getElementById("svc").innerHTML = Object.keys(MAIN).map(k => `<div class="box">${icon(k)}<h3>${t["c_"+k]}</h3><p>${t["s_"+k]}</p></div>`).join("");
   document.getElementById("svc2").innerHTML = `<p class="kicker">${t.k_sec}</p>` + Object.keys(SECOND).map(k => `<div>${icon(k)}<span><h3>${t["c_"+k]}</h3><p>${t["s_"+k]}</p></span></div>`).join("");
   document.getElementById("proof").innerHTML = `${stars()}<span>${t.proof}</span>`;
-  document.getElementById("rv").innerHTML =
-    `<figure class="quote"><div>${stars()}<blockquote lang="en" style="margin-top:22px">“${esc(QUOTE.text)}”</blockquote></div>
-      <figcaption class="src"><b>${t.rv_src} · ${esc(QUOTE.job)}</b><span>${esc(QUOTE[lang])} · 5.0 / 5</span>
-      <div class="tags">${QUOTE.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></figcaption></figure>` +
-    `<div class="score"><div class="big">4.9 – 5.0</div>${stars()}<p>${t.rv_score}</p><p class="tl">${t.rv_end}</p><ul>${ENDORSE[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
-  document.getElementById("jobs").innerHTML = JOBS.map(j => `<div class="job"><b lang="${/[éà]/.test(j.t)?"fr":"en"}">${esc(j.t)}</b><span class="per">${esc(j[lang])}</span><span class="rt">${stars()}${j.r}</span></div>`).join("");
+  document.getElementById("rvStars").innerHTML = stars();
+  document.getElementById("rvQuote").innerHTML = `<blockquote lang="en">“${esc(QUOTE.text)}”</blockquote><figcaption>${t.rv_src} · ${esc(QUOTE.job)} · 5.0 / 5</figcaption>`;
+  document.getElementById("jobs").innerHTML = JOBS.map(j => `<div class="job"><b lang="${/[éà]/.test(j.t)?"fr":"en"}">${esc(j.t)}</b><span>${esc(j[lang])} · ★ ${j.r}</span></div>`).join("");
   const up = document.getElementById("upLink"); up.href = UPWORK_URL; up.innerHTML = `${t.rv_link}${icon("ext")}`;
   document.getElementById("delayRows").innerHTML = t.delays.map(([a,b]) => `<div class="row"><span>${a}</span><span>${b}</span></div>`).join("");
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { state[b.dataset.g] = b.dataset.cat; render(); });
